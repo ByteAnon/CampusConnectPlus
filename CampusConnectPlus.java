@@ -20,7 +20,45 @@ public class CampusConnectPlus {
   static int totalPoints = 0;
   
   public static void main(String[] args) {
+    
+  boolean isRunning = true;
+    while (isRunning) {
+      String eventTracker = "Event Tracker\n" + "1. View Events\n" + "2. Register for an Event\n" + "3. View Curiosity Alerts\n" + "4. View my Summary\n" + "5. Exit\n";
 
+      String input = JOptionPane.showInputDialog(null, eventTracker, "CampusConnect+", JOptionPane.QUESTION_MESSAGE);
+
+      //TODO make methods for displayEvents, registerForEvent, displayCuriosityAlerts, displaySummary
+      try {
+        int choice = Integer.parseInt(input.trim());
+        
+        switch (choice) {
+          case 1:
+              displayEvents();
+              break;
+          case 2:
+              registerForEvent();
+              break;
+          case 3:
+              displayCuriosityAlerts();
+              break;
+          case 4:
+              displaySummary();
+              break;
+          case 5:
+              isRunning = false; 
+              JOptionPane.showMessageDialog(null, "Thank you for using CampusConnect+!", "Goodbye", JOptionPane.INFORMATION_MESSAGE);
+              break;
+          default:
+            throw new IllegalArgumentException("Please enter a number between 1 and 5.");
+            }
+        } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(null, "Invalid input! Please enter a number between 1 and 5.", "Input Error", JOptionPane.ERROR_MESSAGE);
+        } catch (IllegalArgumentException e) {
+                JOptionPane.showMessageDialog(null, e.getMessage(), "Input Error", JOptionPane.WARNING_MESSAGE);
+            }
+      } //end of while loop
+
+      
+    } //end of main method
   }
-}
 

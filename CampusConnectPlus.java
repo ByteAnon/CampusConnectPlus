@@ -61,4 +61,125 @@ public class CampusConnectPlus {
       
     } //end of main method
   }
+//Shows all ongoing events and status
+  public static void displayEvents() {
+    StringBuilder sb = new StringBuilder("=== Ongoing Campus Events ===\n\n");
+    for (int i = 0; i < eventNames.length; i++) {
+      int spotsLeft = eventCapacities[i] - participantCounts[i];
+      String status = (spotsLeft <= 0) ? "FULL" : spotsLeft + " spots left";
+      String regTag = userRegistered[i] ? " [REGISTERED]" : "";
 
+      sb.append((i + 1)).append(". ").append(eventNames[i]).append(regTag).append("\n")
+        .append("   Category: ").append(eventCategories[i])
+        .append(" | Attendance: ").append(participantCounts[i]).append("/").append(eventCapacities[i])
+        .append(" (").append(status).append(")\n\n");
+    }
+    JOptionPane.showMessageDialog(null, sb.toString(), "Campus Events", JOptionPane.INFORMATION_MESSAGE);
+  }
+
+  //  User registration for events
+  public static void registerForEvent() {
+    StringBuilder prompt = new StringBuilder("Select an event number to register:\n\n");
+    for (int i = 0; i < eventNames.length; i++) {
+      prompt.append((i + 1)).append(". ").append(eventNames[i])
+            .append(" (").append(participantCounts[i]).append("/").append(eventCapacities[i]).append(")\n");
+    }
+
+    String input = JOptionPane.showInputDialog(null, prompt.toString(), "Event Registration", JOptionPane.QUESTION_MESSAGE);
+    if (input == null) {
+      return;
+    }
+
+    try {
+      int selection = Integer.parseInt(input.trim());
+      int index = selection - 1;
+
+      if (index < 0 || index >= eventNames.length) {
+        JOptionPane.showMessageDialog(null, "Event number out of range (1 - " + eventNames.length + ").", "Error", JOptionPane.WARNING_MESSAGE);
+        return;
+      }
+
+      if (userRegistered[index]) {
+        JOptionPane.showMessageDialog(null, "You are already registered for this event!", "Notice", JOptionPane.INFORMATION_MESSAGE);
+        return;
+      }
+
+      if (participantCounts[index] >= eventCapacities[index]) {
+        JOptionPane.showMessageDialog(null, "Capacity Alert! This event is full.", "Full", JOptionPane.WARNING_MESSAGE);
+        return;
+      }
+
+      participantCounts[index]++;
+      userRegistered[index] = true;
+      totalPoints += POINTS_PER_EVENT;
+
+      JOptionPane.showMessageDialog(null, "Registration Confirmed!\nYou earned +" + POINTS_PER_EVENT + " points.\nTotal Points: " + totalPoints, "Success", JOptionPane.INFORMATION_MESSAGE);
+
+    } catch (NumberFormatException e) {
+      JOptionPane.showMessageDialog(null, "Please enter a valid number.", "Error", JOptionPane.ERROR_MESSAGE);
+    }
+  }
+
+  //Curiosity Alerts from attendance
+  public static void displayCuriosityAlerts() {
+    int maxIndex = 0;
+    for (int i = 1; i < participantCounts.length; i++) {
+      if (participantCounts[i] > participantCounts[maxIndex]) {
+        maxIndex = i;
+      }
+    }
+
+    String topCategory = getMostAttendedCategory();
+    String alert = "=== Curiosity Alerts ===\n\n"
+                 + "Most Attended Event: " + eventNames[maxIndex] + " (" + participantCounts[maxIndex] + " participants)\n\n"
+                 + "Trending Category: " + topCategory;
+
+    JOptionPane.showMessageDialog(null, alert, "Curiosity Alerts", JOptionPane.INFORMATION_MESSAGE);
+  }
+
+  // Helper method to find top category
+  public static String getMostAttendedCategory() {
+    String bestCategory = eventCategories[0];
+    int highestTotal = -1;
+
+    for (int i = 0; i < eventCategories.length; i++) {
+      String currentCat = eventCategories[i];
+      int catSum = 0;
+      for (int j = 0; j < eventCategories.length; j++) {
+        if (eventCategories[j].equalsIgnoreCase(currentCat)) {
+          catSum += participantCounts[j];
+        }
+      }
+      if (catSum > highestTotal) {
+        highestTotal = catSum;
+        bestCategory = currentCat;
+      }
+    }
+    return bestCategory;
+  }
+
+  //Display personal summary
+  public static void displaySummary() {
+    StringBuilder list = new StringBuilder();
+    int count = 0;
+
+    for (int i = 0; i < userRegistered.length; i++) {
+      if (userRegistered[i]) {
+        list.append(" - ").append(eventNames[i]).append("\n");
+        count++;
+      }
+    }
+
+    if (count == 0) {
+      list.append(" - None yet.\n");
+    }
+
+    String summary = "=== Your Summary ===\n\n"
+                   + "Registered Events (" + count + "):\n" + list.toString() + "\n"
+                   + "Total Points: " + totalPoints + "\n"
+                   + "Top Category: " + getMostAttendedCategory();
+
+    JOptionPane.showMessageDialog(null, summary, "Summary", JOptionPane.INFORMATION_MESSAGE);
+  }
+
+} //end

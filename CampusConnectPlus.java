@@ -64,40 +64,41 @@ public class CampusConnectPlus {
 
       
   } //end of main method
-//Shows all ongoing events and status
+// Shows all ongoing events using basic if-else and standard concatenation (no ternary operators)
   public static void displayEvents() {
     String message = "=== Ongoing Campus Events ===\n\n";
     for (int i = 0; i < eventNames.length; i++) {
       int spotsLeft = eventCapacities[i] - participantCounts[i];
       String status;
-          if (spotsLeft <= 0) {
-              status = "FULL";
-            }
-          else {
-              status = spotsLeft + " spots left";
-            }
+      if (spotsLeft <= 0) {
+          status = "FULL";
+      } else {
+          status = spotsLeft + " spots left";
+      }
             
-        String regTag;
-          if (userRegistered[i]) {
-              regTag = " [REGISTERED]" ;
-            }
-        else {
-              regTag = "";
-            }
-      message += (i + 1) + ". " + eventNames[i] + regTag + "\n" + "Category: " + eventCategories[i] + " | Attendance: " + participantCounts[i] + "/" + eventCapacities[i] + " (" + status + ")\n\n";
+      String regTag;
+      if (userRegistered[i]) {
+          regTag = " [REGISTERED]";
+      } else {
+          regTag = "";
+      }
+      
+      message += (i + 1) + ". " + eventNames[i] + regTag + "\n" 
+              + "Category: " + eventCategories[i] + " | Attendance: " 
+              + participantCounts[i] + "/" + eventCapacities[i] + " (" + status + ")\n\n";
     }
 
     JOptionPane.showMessageDialog(null, message, "Campus Events", JOptionPane.INFORMATION_MESSAGE);
   }
 
-  //  User registration for events
+  // User registration for events using standard string concatenation (no StringBuilder or prompt.toString)
   public static void registerForEvent() {
     String prompt = "Select an event number to register:\n\n";
     for (int i = 0; i < eventNames.length; i++) {
       prompt += (i + 1) + ". " + eventNames[i] + " (" + participantCounts[i] + "/" + eventCapacities[i] + ")\n";
     }
 
-    String input = JOptionPane.showInputDialog(null, prompt.toString(), "Event Registration", JOptionPane.QUESTION_MESSAGE);
+    String input = JOptionPane.showInputDialog(null, prompt, "Event Registration", JOptionPane.QUESTION_MESSAGE);
     if (input == null) {
       return;
     }
@@ -132,7 +133,7 @@ public class CampusConnectPlus {
     }
   }
 
-  //Curiosity Alerts from attendance
+  // Curiosity Alerts from attendance
   public static void displayCuriosityAlerts() {
     int maxIndex = 0;
     for (int i = 1; i < participantCounts.length; i++) {
@@ -149,45 +150,62 @@ public class CampusConnectPlus {
     JOptionPane.showMessageDialog(null, alert, "Curiosity Alerts", JOptionPane.INFORMATION_MESSAGE);
   }
 
-  // Helper method to find top category
+  // Helper method to find top category using a single loop and basic if-else (no nested loops)
   public static String getMostAttendedCategory() {
-    String bestCategory = eventCategories[0];
-    int highestTotal = -1;
+    int sportsTotal = 0;
+    int academicTotal = 0;
+    int socialTotal = 0;
+    int culturalTotal = 0;
 
     for (int i = 0; i < eventCategories.length; i++) {
-      String currentCat = eventCategories[i];
-      int catSum = 0;
-      for (int j = 0; j < eventCategories.length; j++) {
-        if (eventCategories[j].equalsIgnoreCase(currentCat)) {
-          catSum += participantCounts[j];
-        }
-      }
-      if (catSum > highestTotal) {
-        highestTotal = catSum;
-        bestCategory = currentCat;
+      if (eventCategories[i].equalsIgnoreCase("Sports")) {
+        sportsTotal += participantCounts[i];
+      } else if (eventCategories[i].equalsIgnoreCase("Academic")) {
+        academicTotal += participantCounts[i];
+      } else if (eventCategories[i].equalsIgnoreCase("Social")) {
+        socialTotal += participantCounts[i];
+      } else if (eventCategories[i].equalsIgnoreCase("Cultural")) {
+        culturalTotal += participantCounts[i];
       }
     }
+
+    String bestCategory = "Sports";
+    int highest = sportsTotal;
+
+    if (academicTotal > highest) {
+      highest = academicTotal;
+      bestCategory = "Academic";
+    }
+    if (socialTotal > highest) {
+      highest = socialTotal;
+      bestCategory = "Social";
+    }
+    if (culturalTotal > highest) {
+      highest = culturalTotal;
+      bestCategory = "Cultural";
+    }
+
     return bestCategory;
   }
 
-  //Display personal summary
+  // Display personal summary using standard string concatenation (no StringBuilder)
   public static void displaySummary() {
-    StringBuilder list = new StringBuilder();
+    String list = "";
     int count = 0;
 
     for (int i = 0; i < userRegistered.length; i++) {
       if (userRegistered[i]) {
-        list.append(" - ").append(eventNames[i]).append("\n");
+        list += " - " + eventNames[i] + "\n";
         count++;
       }
     }
 
     if (count == 0) {
-      list.append(" - None yet.\n");
+      list += " - None yet.\n";
     }
 
     String summary = "=== Your Summary ===\n\n"
-                   + "Registered Events (" + count + "):\n" + list.toString() + "\n"
+                   + "Registered Events (" + count + "):\n" + list + "\n"
                    + "Total Points: " + totalPoints + "\n"
                    + "Top Category: " + getMostAttendedCategory();
 

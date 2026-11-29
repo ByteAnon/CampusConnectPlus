@@ -12,7 +12,7 @@ public class CampusConnectPlus {
 
   static int[] eventCapacities = {20, 25, 40, 60};
 
-  static int[] participantCounts = {15, 19, 32, 56};
+  static int[] participantCounts = {20, 19, 32, 56};
 
   static boolean[] userRegistered = {false, false, false, false};
 
@@ -32,7 +32,6 @@ public class CampusConnectPlus {
         break;
       }
       
-      //TODO make methods for displayEvents, registerForEvent, displayCuriosityAlerts, displaySummary
       try {
         int choice = Integer.parseInt(input.trim());
         

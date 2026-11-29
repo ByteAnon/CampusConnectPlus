@@ -64,7 +64,7 @@ public class CampusConnectPlus {
 
       
   } //end of main method
-// Shows all ongoing events using basic if-else and standard concatenation (no ternary operators)
+// Shows all ongoing events
   public static void displayEvents() {
     String message = "=== Ongoing Campus Events ===\n\n";
     for (int i = 0; i < eventNames.length; i++) {
@@ -91,7 +91,7 @@ public class CampusConnectPlus {
     JOptionPane.showMessageDialog(null, message, "Campus Events", JOptionPane.INFORMATION_MESSAGE);
   }
 
-  // User registration for events using standard string concatenation (no StringBuilder or prompt.toString)
+  // User registration for events
   public static void registerForEvent() {
     String prompt = "Select an event number to register:\n\n";
     for (int i = 0; i < eventNames.length; i++) {
@@ -150,7 +150,7 @@ public class CampusConnectPlus {
     JOptionPane.showMessageDialog(null, alert, "Curiosity Alerts", JOptionPane.INFORMATION_MESSAGE);
   }
 
-  // Helper method to find top category using a single loop and basic if-else (no nested loops)
+  // Helper method to find top category
   public static String getMostAttendedCategory() {
     int sportsTotal = 0;
     int academicTotal = 0;
@@ -188,7 +188,7 @@ public class CampusConnectPlus {
     return bestCategory;
   }
 
-  // Display personal summary using standard string concatenation (no StringBuilder)
+  // Display personal summary
   public static void displaySummary() {
     String list = "";
     int count = 0;

@@ -67,26 +67,35 @@ public class CampusConnectPlus {
   } //end of main method
 //Shows all ongoing events and status
   public static void displayEvents() {
-    StringBuilder sb = new StringBuilder("=== Ongoing Campus Events ===\n\n");
+    String message = "=== Ongoing Campus Events ===\n\n";
     for (int i = 0; i < eventNames.length; i++) {
       int spotsLeft = eventCapacities[i] - participantCounts[i];
-      String status = (spotsLeft <= 0) ? "FULL" : spotsLeft + " spots left";
-      String regTag = userRegistered[i] ? " [REGISTERED]" : "";
-
-      sb.append((i + 1)).append(". ").append(eventNames[i]).append(regTag).append("\n")
-        .append("   Category: ").append(eventCategories[i])
-        .append(" | Attendance: ").append(participantCounts[i]).append("/").append(eventCapacities[i])
-        .append(" (").append(status).append(")\n\n");
+      String status;
+          if (spotsLeft <= 0) {
+              status = "FULL";
+            }
+          else {
+              status = spotsLeft + " spots left";
+            }
+            
+        String regTag;
+          if (userRegistered[i]) {
+              regTag = " [REGISTERED]" ;
+            }
+        else {
+              regTag = "";
+            }
+      message += (i + 1) + ". " + eventNames[i] + regTag + "\n" + "Category: " + eventCategories[i] + " | Attendance: " + participantCounts[i] + "/" + eventCapacities[i] + " (" + status + ")\n\n";
     }
-    JOptionPane.showMessageDialog(null, sb.toString(), "Campus Events", JOptionPane.INFORMATION_MESSAGE);
+
+    JOptionPane.showMessageDialog(null, message, "Campus Events", JOptionPane.INFORMATION_MESSAGE);
   }
 
   //  User registration for events
   public static void registerForEvent() {
-    StringBuilder prompt = new StringBuilder("Select an event number to register:\n\n");
+    String prompt = "Select an event number to register:\n\n";
     for (int i = 0; i < eventNames.length; i++) {
-      prompt.append((i + 1)).append(". ").append(eventNames[i])
-            .append(" (").append(participantCounts[i]).append("/").append(eventCapacities[i]).append(")\n");
+      prompt += (i + 1) + ". " + eventNames[i] + " (" + participantCounts[i] + "/" + eventCapacities[i] + ")\n";
     }
 
     String input = JOptionPane.showInputDialog(null, prompt.toString(), "Event Registration", JOptionPane.QUESTION_MESSAGE);

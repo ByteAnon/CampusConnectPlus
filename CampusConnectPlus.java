@@ -26,7 +26,12 @@ public class CampusConnectPlus {
       String eventTracker = "Event Tracker\n" + "1. View Events\n" + "2. Register for an Event\n" + "3. View Curiosity Alerts\n" + "4. View my Summary\n" + "5. Exit\n";
 
       String input = JOptionPane.showInputDialog(null, eventTracker, "CampusConnect+", JOptionPane.QUESTION_MESSAGE);
-
+      //if the user presses cancel the loop ends
+      if (input == null) {
+        isRunning = false;
+        break;
+      }
+      
       //TODO make methods for displayEvents, registerForEvent, displayCuriosityAlerts, displaySummary
       try {
         int choice = Integer.parseInt(input.trim());

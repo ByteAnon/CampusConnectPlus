@@ -60,7 +60,6 @@ public class CampusConnectPlus {
 
       
     } //end of main method
-  }
 //Shows all ongoing events and status
   public static void displayEvents() {
     StringBuilder sb = new StringBuilder("=== Ongoing Campus Events ===\n\n");
